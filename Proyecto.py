@@ -14,14 +14,25 @@ ARCHIVO_USUARIOS = "usuarios.txt"
 PALABRAS_CANCELAR = ("cancelar", "c")
 
 
+"""Genera un nombre de archivo seguro a partir del nombre del usuario."""
+
+
 def normalizar_nombre_archivo(usuario):
-    """Genera un nombre de archivo seguro a partir del nombre del usuario."""
+    """Parametros:
+        usuario (str): Nombre del usuario seleccionado o registrado."""
     limpio = "_".join(usuario.strip().lower().split())
     return f"transacciones_{limpio}.txt"
 
+    """Retorna:
+        str: Nombre de archivo en minusculas con espacios unidos por '_'."""
+
+
+"""Carga la lista de usuarios registrados desde un archivo."""
+
 
 def cargar_usuarios(nombre_archivo):
-    """Carga la lista de usuarios registrados desde un archivo."""
+    """Parametros:
+        nombre_archivo (str): Nombre o ruta del archivo de usuarios."""
     usuarios = []
     try:
         with open(nombre_archivo, "r", encoding="utf-8") as archivo:
@@ -33,16 +44,32 @@ def cargar_usuarios(nombre_archivo):
         pass
     return usuarios
 
+    """Retorna:
+        list: Lista de nombres de usuarios sin duplicados ni lineas vacias."""
+
+
+"""Guarda la lista de usuarios registrados en un archivo."""
+
 
 def guardar_usuarios(usuarios, nombre_archivo):
-    """Guarda la lista de usuarios registrados en un archivo."""
+    """Parametros:
+        usuarios (list): Lista de nombres de usuarios a guardar.
+        nombre_archivo (str): Nombre o ruta del archivo destino."""
     with open(nombre_archivo, "w", encoding="utf-8") as archivo:
         for usuario in usuarios:
             archivo.write(f"{usuario}\n")
 
+    """Retorna:
+        None: Escribe los nombres directamente en el archivo."""
+
+
+"""Asegura que el monto sea mayor a cero o permite cancelar."""
+
 
 def pedir_monto_valido(mensaje, permitir_cancelar=True):
-    """Asegura que el monto sea mayor a cero o permite cancelar."""
+    """Parametros:
+        mensaje (str): Texto mostrado al solicitar el monto.
+        permitir_cancelar (bool): Indica si se acepta cancelar la entrada."""
     while True:
         print(mensaje)
         if permitir_cancelar:
@@ -58,16 +85,25 @@ def pedir_monto_valido(mensaje, permitir_cancelar=True):
             print("Error: Ingresa un número válido.")
             continue
 
-        if monto <= 0:
+        if monto <= 0.0:
             print("Error: El monto debe ser mayor a 0.")
         else:
             return monto
+
+    """Retorna:
+        float o None: Monto valido mayor que 0.0, o None si se cancela."""
+
+
+"""Asegura que el texto no esté vacío o permite cancelar."""
 
 
 def pedir_texto_valido(
     mensaje, permitir_cancelar=True, mostrar_ayuda_cancelar=True
 ):
-    """Asegura que el texto no esté vacío o permite cancelar."""
+    """Parametros:
+        mensaje (str): Texto mostrado al solicitar la cadena.
+        permitir_cancelar (bool): Indica si se puede cancelar la accion.
+        mostrar_ayuda_cancelar (bool): Muestra o no la pista de cancelacion."""
     while True:
         print(mensaje)
         if permitir_cancelar and mostrar_ayuda_cancelar:
@@ -82,9 +118,17 @@ def pedir_texto_valido(
         else:
             return texto
 
+    """Retorna:
+        str o None: Texto no vacio sin espacios extremos, o None si se cancela."""
+
+
+"""Permite elegir un usuario, registrar uno nuevo o cancelar/salir."""
+
 
 def seleccionar_o_registrar_usuario(usuarios, permitir_cancelar=True):
-    """Permite elegir un usuario, registrar uno nuevo o cancelar/salir."""
+    """Parametros:
+        usuarios (list): Lista actual de nombres de usuarios registrados.
+        permitir_cancelar (bool): Habilita la opcion de cancelar o salir."""
     while True:
         print("\n=== REGISTRO Y SELECCIÓN DE USUARIOS ===")
         if len(usuarios) > 0:
@@ -151,9 +195,16 @@ def seleccionar_o_registrar_usuario(usuarios, permitir_cancelar=True):
 
             print("Selección no válida. Intenta de nuevo.")
 
+    """Retorna:
+        str o None: Nombre del usuario elegido o registrado, o None al salir."""
+
+
+"""Carga transacciones desde un archivo de texto y devuelve una matriz."""
+
 
 def cargar_transacciones(nombre_archivo):
-    """Carga transacciones desde un archivo de texto y devuelve una matriz."""
+    """Parametros:
+        nombre_archivo (str): Nombre del archivo de transacciones del usuario."""
     matriz = []
     try:
         with open(nombre_archivo, "r", encoding="utf-8") as archivo:
@@ -170,36 +221,77 @@ def cargar_transacciones(nombre_archivo):
         pass
     return matriz
 
+    """Retorna:
+        list: Matriz de filas con estructura [monto, tipo, descripcion]."""
+
+
+"""Guarda la matriz de transacciones en un archivo de texto."""
+
 
 def guardar_transacciones(matriz, nombre_archivo):
-    """Guarda la matriz de transacciones en un archivo de texto."""
+    """Parametros:
+        matriz (list): Lista de listas con filas [monto, tipo, descripcion].
+        nombre_archivo (str): Nombre del archivo donde se almacenan los datos."""
     with open(nombre_archivo, "w", encoding="utf-8") as archivo:
         for fila in matriz:
             linea = f"{fila[0]}|{fila[1]}|{fila[2]}\n"
             archivo.write(linea)
 
+    """Retorna:
+        None: Escribe cada transaccion como una linea separada por '|'."""
+
+
+"""Agrega un sub-arreglo con monto, tipo y descripción a la matriz."""
+
 
 def registrar_transaccion(matriz, monto, tipo, descripcion):
-    """Agrega un sub-arreglo con monto, tipo y descripción a la matriz."""
+    """Parametros:
+        matriz (list): Matriz de transacciones del usuario activo.
+        monto (float): Monto positivo de la transaccion.
+        tipo (str): Tipo de registro ('ingreso' o 'gasto').
+        descripcion (str): Descripcion del movimiento."""
     matriz.append([monto, tipo, descripcion])
+
+    """Retorna:
+        None: Agrega una nueva fila a la matriz recibida."""
+
+
+"""Devuelve el monto formateado como texto con 2 decimales."""
 
 
 def ver_balance(balance):
-    """Devuelve el monto formateado como texto con 2 decimales."""
+    """Parametros:
+        balance (float): Saldo neto calculado (ingresos menos gastos)."""
     return f"${balance:.2f}"
+
+    """Retorna:
+        str: Cadena formateada como moneda con dos decimales."""
+
+
+"""Suma los montos de la matriz filtrando por tipo."""
 
 
 def calcular_total_por_tipo(matriz, tipo_buscado):
-    """Suma los montos de la matriz filtrando por tipo."""
+    """Parametros:
+        matriz (list): Matriz de transacciones del usuario.
+        tipo_buscado (str): Tipo a filtrar ('ingreso' o 'gasto')."""
     total = 0.0
     for i in range(len(matriz)):
         if matriz[i][1] == tipo_buscado:
             total += matriz[i][0]
     return total
 
+    """Retorna:
+        float: Suma de todos los montos del tipo indicado."""
+
+
+"""Imprime el listado formateado de elementos de un tipo específico."""
+
 
 def mostrar_historial(matriz, tipo_buscado):
-    """Imprime el listado formateado de elementos de un tipo específico."""
+    """Parametros:
+        matriz (list): Matriz de transacciones del usuario.
+        tipo_buscado (str): Tipo a listar ('ingreso' o 'gasto')."""
     print(f"\n--- HISTORIAL DE {tipo_buscado.upper()}S ---")
     contador = 0
     for i in range(len(matriz)):
@@ -211,9 +303,17 @@ def mostrar_historial(matriz, tipo_buscado):
     if contador == 0:
         print(f"No hay {tipo_buscado}s registrados.")
 
+    """Retorna:
+        None: Imprime el historial en la consola."""
+
+
+"""Calcula suma, promedio, máximo y mínimo usando índices."""
+
 
 def calcular_estadisticas(matriz, tipo_buscado):
-    """Calcula suma, promedio, máximo y mínimo usando índices."""
+    """Parametros:
+        matriz (list): Matriz de transacciones del usuario.
+        tipo_buscado (str): Tipo a analizar ('ingreso' o 'gasto')."""
     total = 0.0
     contador = 0
     maximo = -1.0
@@ -241,9 +341,17 @@ def calcular_estadisticas(matriz, tipo_buscado):
     print(f"Mayor {tipo_buscado}: ${maximo:.2f}")
     print(f"Menor {tipo_buscado}: ${minimo:.2f}")
 
+    """Retorna:
+        None: Imprime las estadisticas en consola o un aviso si no hay datos."""
+
+
+"""Busca y muestra transacciones que contienen la palabra clave."""
+
 
 def buscar_transacciones(matriz, palabra_clave):
-    """Busca y muestra transacciones que contienen la palabra clave."""
+    """Parametros:
+        matriz (list): Matriz de transacciones del usuario.
+        palabra_clave (str): Texto a buscar dentro de las descripciones."""
     palabra = palabra_clave.strip().lower()
     print(f"\n--- RESULTADOS DE BÚSQUEDA: '{palabra_clave}' ---")
     encontrados = 0
@@ -261,9 +369,16 @@ def buscar_transacciones(matriz, palabra_clave):
     if encontrados == 0:
         print("No se encontraron transacciones con esa descripción.")
 
+    """Retorna:
+        None: Imprime en consola los registros coincidentes."""
+
+
+"""Permite realizar cálculos rápidos sin afectar las finanzas."""
+
 
 def calculadora_auxiliar():
-    """Permite realizar cálculos rápidos sin afectar las finanzas."""
+    """Parametros:
+        Ninguno."""
     print("\n--- CALCULADORA FINANCIERA AUXILIAR ---")
     print("1. Operaciones básicas (+, -, *, /)")
     print("2. Calcular porcentaje")
@@ -307,7 +422,7 @@ def calculadora_auxiliar():
         elif operador == "*":
             resultado = num1 * num2
         elif operador == "/":
-            if num2 != 0:
+            if num2 != 0.0:
                 resultado = num1 / num2
             else:
                 print("Error: No se puede dividir entre cero.")
@@ -339,7 +454,7 @@ def calculadora_auxiliar():
             print("Error: Porcentaje no válido. Cálculo cancelado.")
             return
 
-        resultado = (cantidad * porcentaje) / 100
+        resultado = (cantidad * porcentaje) / 100.0
         print(f"El {porcentaje}% de {cantidad:.2f} es: {resultado:.2f}")
 
     elif sub_opcion == "3":
@@ -347,11 +462,21 @@ def calculadora_auxiliar():
     else:
         print("Opción de cálculo no válida.")
 
+    """Retorna:
+        None: Muestra el resultado del calculo o el mensaje de cancelacion."""
+
+
+"""Función principal del gestor de finanzas."""
+
 
 def main():
-    """Función principal del gestor de finanzas."""
+    """Parametros:
+        Ninguno."""
     usuarios = cargar_usuarios(ARCHIVO_USUARIOS)
-    usuario = seleccionar_o_registrar_usuario(usuarios, permitir_cancelar=True)
+    usuario = seleccionar_o_registrar_usuario(
+        usuarios,
+        permitir_cancelar=True,
+    )
 
     if usuario is None:
         print("\nOperación cancelada. ¡Hasta luego!")
@@ -465,7 +590,8 @@ def main():
         elif opcion == OPCION_CAMBIAR_USUARIO:
             guardar_transacciones(transacciones, archivo_actual)
             nuevo_usuario = seleccionar_o_registrar_usuario(
-                usuarios, permitir_cancelar=True
+                usuarios,
+                permitir_cancelar=True,
             )
             if nuevo_usuario is not None:
                 usuario = nuevo_usuario
@@ -484,6 +610,9 @@ def main():
 
         else:
             print("Opción no válida. Elige un número del 1 al 9.")
+
+    """Retorna:
+        None: Ejecuta el bucle principal de la aplicacion hasta salir."""
 
 
 if __name__ == "__main__":
